@@ -29,12 +29,16 @@ export class Crackle {
     }
 
     private crackleError(text: string, error: any): void {
-        // Eventually, make this use Snap! DialogBoxMorph
-
+        let contents = text;
         if (error instanceof Error) {
-            alert(text + "\n\n" + error.name + ": " + error.message);
+            contents = text + "\n\n" + error.name + ": " + error.message;
+        }
+
+        if (this.world != null) {
+            new window.DialogBoxMorph()
+                .inform("Crackle Error", contents, this.world);
         } else {
-            alert(text);
+            alert(contents);
         }
 
         console.error(text, error);

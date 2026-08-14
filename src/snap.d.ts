@@ -66,6 +66,10 @@ declare global {
         name: string;
     }
 
+    interface DialogBoxMorph extends Morph {
+        inform(title: string, text: string, world: WorldMorph): this;
+    }
+
     interface Window {
         world: WorldMorph | undefined;
         Point: { new (x: number, y: number): Point };
@@ -75,6 +79,7 @@ declare global {
         TriggerMorph: { new (): TriggerMorph };
         PushButtonMorph: { new (): PushButtonMorph };
         SymbolMorph: { new (): SymbolMorph };
+        DialogBoxMorph: { new ( target?: Object, action?: Action ): DialogBoxMorph };
         MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
     }
 }
