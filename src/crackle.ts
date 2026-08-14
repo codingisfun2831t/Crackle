@@ -61,7 +61,10 @@ export class Crackle {
     }
 
     public about() {
-        alert("Crackle");
+        new window.DialogBoxMorph().inform("About", 
+        "Crackle\n\n" +
+        "Created by codingisfun2831t and d016"    
+        , this.world!);
     }
 
     public modMenu() {
@@ -112,31 +115,48 @@ export class Crackle {
             controlBar.addonButton = addonButton;
             myself.addonButton = addonButton;
         }
-        
-        function customFixLayout() {
+
+        function positionAddonButton() {
             controlBar.addonButton.setLeft(settingsButton.right() + Crackle.BUTTON_SPACING);
             controlBar.addonButton.setTop(settingsButton.top());
-
-            label.setLeft(label.left() + settingsButton.width() + Crackle.BUTTON_SPACING);
         }
 
-        ide.createControlBar = new Proxy(ide.createControlBar, {
-            apply(target, ctx, args) {
-                Reflect.apply(target, ctx, args);
-                addAddonButton();
-            },
-        });
+        function positionLabel() {
+            let label = controlBar.label,
+            labelString = controlBar.label.children[0];
+            label.setLeft(label.left() + Crackle.BUTTON_SPACING + controlBar.addonButton.width());
+            label.setTop(label.top());
+            label.setWidth(controlBar.steppingButton.left() - controlBar.addonButton.right() - 5 * 2);
+            label.setHeight(labelString.height());
+
+            labelString.setPosition(label.position());
+        }
+
+        function addControlBarAttachments() {
+            controlBar.updateLabel = new Proxy(controlBar.updateLabel, {
+                apply(target, ctx, args) {
+                    Reflect.apply(target, ctx, args);
+                    positionLabel();
+                },
+            });
+            controlBar.fixLayout = new Proxy(controlBar.fixLayout, {
+                apply(target, ctx, args) {
+                    Reflect.apply(target, ctx, args);
+                    positionAddonButton();
+                },
+            });
+            ide.createControlBar = new Proxy(ide.createControlBar, {
+                apply(target, ctx, args) {
+                    Reflect.apply(target, ctx, args);
+                    addAddonButton();
+                },
+            });
+        };
+
+
         addAddonButton();
-
-        ide.fixLayout = new Proxy(ide.fixLayout, {
-            apply(target, ctx, args) {
-                Reflect.apply(target, ctx, args);
-                customFixLayout();
-            },
-        });
-        customFixLayout();
-
-        
+        addControlBarAttachments();
+        controlBar.fixLayout();
 
         console.log("Crackle loaded!");
     }

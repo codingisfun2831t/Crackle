@@ -17,13 +17,24 @@ declare global {
         left(): number;
         right(): number;
         top(): number;
+        bottom(): number;
+        position(): Point;
 
         bottomLeft(): Point;
 
         width(): number;
+        height(): number;
+        extent(): Point;
 
         setLeft(left: number): void;
         setTop(top: number): void;
+        setRight(right: number): void;
+        setBottom(bottom: number): void;
+        setPosition(position: Point): void;
+
+        setWidth(width: number): void;
+        setHeight(height: number): void;
+        setExtent(extent: Point): void;
 
         fixLayout(): void;
     }
@@ -55,15 +66,19 @@ declare global {
         addonButton: PushButtonMorph;
         settingsButton: PushButtonMorph;
         label: StringMorph;
+        steppingButton: PushButtonMorph;
+        updateLabel: Function;
     }
 
     interface IDE_Morph extends Morph {
         controlBar: ControlBarMorph;
         createControlBar(): void;
+        fixLayout(): void;
     }
 
     interface SymbolMorph extends Morph {
         name: string;
+        size: number;
     }
 
     interface DialogBoxMorph extends Morph {
