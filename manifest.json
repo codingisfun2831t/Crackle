@@ -11,7 +11,8 @@
             ],
             "js": [
                 "dist/index.js"
-            ]
+            ],
+            "world": "MAIN"
         }
     ],
     "browser_specific_settings": {

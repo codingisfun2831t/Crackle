@@ -1,0 +1,82 @@
+// Just enough Snap types to get us through.
+
+
+declare global {
+    interface Point {
+        x: number;
+        y: number;
+    }
+
+    interface Morph {
+        children: Morph[];
+
+        fullCopy(): this;
+        
+        add(morph: Morph): void;
+
+        left(): number;
+        right(): number;
+        top(): number;
+
+        bottomLeft(): Point;
+
+        width(): number;
+
+        setLeft(left: number): void;
+        setTop(top: number): void;
+
+        fixLayout(): void;
+    }
+    
+    type Action = string | (() => void);
+
+    type MenuItemIcon = Morph | HTMLCanvasElement;
+    type MenuItemLabel = string | MenuItemIcon | [MenuItemIcon, string];
+    
+    interface BoxMorph extends Morph {}
+    interface MenuMorph extends BoxMorph {
+        addItem(labelString: MenuItemLabel, action: Action);
+        popup(world: WorldMorph, pos: Point);
+    }
+
+    interface FrameMorph extends Morph {}
+    interface WorldMorph extends FrameMorph {}
+
+    interface StringMorph extends Morph {}
+
+    interface TriggerMorph extends Morph {
+        target: Object;
+        action: Action;
+    }
+
+    interface PushButtonMorph extends TriggerMorph {}
+
+    interface ControlBarMorph extends Morph {
+        addonButton: PushButtonMorph;
+        settingsButton: PushButtonMorph;
+        label: StringMorph;
+    }
+
+    interface IDE_Morph extends Morph {
+        controlBar: ControlBarMorph;
+        createControlBar(): void;
+    }
+
+    interface SymbolMorph extends Morph {
+        name: string;
+    }
+
+    interface Window {
+        world: WorldMorph | undefined;
+        Point: { new (x: number, y: number): Point };
+        Morph: { new (): Morph };
+        WorldMorph: { new (): WorldMorph };
+        IDE_Morph: { new (): IDE_Morph };
+        TriggerMorph: { new (): TriggerMorph };
+        PushButtonMorph: { new (): PushButtonMorph };
+        SymbolMorph: { new (): SymbolMorph };
+        MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
+    }
+}
+
+export {};
