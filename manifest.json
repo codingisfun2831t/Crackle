@@ -1,0 +1,22 @@
+{
+    "manifest_version": 3,
+    "name": "Crackle",
+    "version": "1.0.0",
+    "content_scripts": [
+        {
+            "matches": [
+                "*://snap.berkeley.edu/snap/snap.html",
+                "*://snap.berkeley.edu/snap/dev/snap.html",
+                "*://alessandrito123.github.io/Snavanced/snap.html"
+            ],
+            "js": [
+                "dist/index.js"
+            ]
+        }
+    ],
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "fake@example.com"
+        }
+    }
+}

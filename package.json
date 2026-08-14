@@ -1,0 +1,29 @@
+{
+  "name": "crackle",
+  "version": "1.0.0",
+  "description": "A modding API for Snap!",
+  "keywords": [
+    "mod",
+    "snap"
+  ],
+  "homepage": "https://github.com/codingisfun2831t/Crackle#readme",
+  "bugs": {
+    "url": "https://github.com/codingisfun2831t/Crackle/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codingisfun2831t/Crackle.git"
+  },
+  "license": "MIT",
+  "author": "codingisfun2831t",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3"
+  }
+}
