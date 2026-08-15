@@ -1,4 +1,5 @@
 import { build } from 'esbuild';
+import bookmarkletPlugin from './bookmarkletPlugin.js';
 
 async function buildCrackle() {
   //  lib build for all
@@ -18,6 +19,17 @@ async function buildCrackle() {
     minify: true,
     format: 'iife',
     outfile: 'dist/index.js',
+  });
+
+  // bookmarklet build
+  await build({
+    entryPoints: ['src/index.ts'],
+    bundle: true,
+    minify: true,
+    write: false,
+    format: 'iife',
+    outfile: 'dist/bookmarklet.js',
+    plugins: [bookmarkletPlugin]
   });
 
   console.log("Crackle compiled!");
