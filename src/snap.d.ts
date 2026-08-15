@@ -74,6 +74,7 @@ declare global {
         controlBar: ControlBarMorph;
         createControlBar(): void;
         fixLayout(): void;
+        inform(message: string) : void;
     }
 
     interface SymbolMorph extends Morph {
@@ -96,6 +97,9 @@ declare global {
         SymbolMorph: { new (): SymbolMorph };
         DialogBoxMorph: { new ( target?: Object, action?: Action ): DialogBoxMorph };
         MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
+
+        Addon: Addon | undefined
+        Mod: Addon | undefined
     }
 }
 
