@@ -1,9 +1,9 @@
-const esbuild = require('esbuild');
+import { build } from 'esbuild';
 
-async function build() {
+async function buildCrackle() {
   //  lib build for all
   // we might need to figure this out for forks but ehh
-  await esbuild.build({
+  await build({
     entryPoints: ['src/crackle.ts'],
     bundle: true,
     minify: true,
@@ -12,7 +12,7 @@ async function build() {
   });
 
   // ext build
-  await esbuild.build({
+  await build({
     entryPoints: ['src/index.ts'],
     bundle: true,
     minify: true,
@@ -23,4 +23,4 @@ async function build() {
   console.log("Crackle compiled!");
 }
 
-build().catch(() => process.exit(1));
+buildCrackle().catch(() => process.exit(1));
