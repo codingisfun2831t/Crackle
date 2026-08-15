@@ -7,3 +7,6 @@ Now you can import manifest.json as a extension which should load Crackle.
 
 # Releases?
 A basic fist beta release will be released after we finish the starting part.
+
+# Contributing
+Please follow [Conventional Commmits](https://www.conventionalcommits.org/en/v1.0.0/) in your commit messages. For those with write access, please always use PRs for big changes! You can still use branches on the repo, but please make one. For outsiders, fork this repo and do your changes there, and make a PR back. Please create a issue if you ever want to add a big feature, before commiting to making it. We don't want to disappoint you!
