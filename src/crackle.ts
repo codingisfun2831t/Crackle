@@ -3,6 +3,9 @@ import { isPushButton, isSymbol } from "./typeguards";
 export class Crackle {
     private static BUTTON_SPACING = 5;
 
+    static CRACKLE_VERSION = "0.1"
+    static CRACKLE_SOURCE = "//git.hermits.cc/codingisfun2831t/Crackle/"
+
     world: WorldMorph | null;
     ide: IDE_Morph | null;
 
@@ -61,15 +64,22 @@ export class Crackle {
     }
 
     public about() {
-        new window.DialogBoxMorph().inform("About", 
-        "Crackle\n\n" +
-        "Created by codingisfun2831t and d016"    
-        , this.world!);
+        new window.DialogBoxMorph().inform("About Crackle", 
+            "Crackle, a modding framework for Snap! and its forks\n" +
+            "Created by codingisfun2831t and d016\n" +    
+            "Inspired by tethrarxitet\n" +
+            `Version ${Crackle.CRACKLE_VERSION}\n`,
+        this.world!);
+    }
+
+    public download() {
+        window.open(Crackle.CRACKLE_SOURCE, "_blank");
     }
 
     public modMenu() {
         let menu = new window.MenuMorph(this);
         menu.addItem("About Crackle", "about");
+        menu.addItem("Download source...", "download");
 
         menu.popup(this.world!, this.addonButton!.bottomLeft());
     }
