@@ -1,10 +1,45 @@
 import { isPushButton, isSymbol } from "./typeguards";
 
+export class API {
+    addon: Addon | null;
+    world: WorldMorph | null;
+    ide: IDE_Morph | null;
+    crackle: Crackle | null;
+    constructor(addon: Addon) {
+        this.addon = addon;
+        this.crackle = addon.crackle!;
+        this.ide = this.crackle.ide;
+        this.world = this.crackle.world;
+    }
+}
+
+export class Addon extends EventTarget {
+    addonCode: string | undefined;
+    main: Function | undefined;
+    cleanupFunc: Function | undefined;
+    id: "unnammed-addon" | undefined;
+    name: "Unnamed Addon" | undefined;
+    author: "John Doe" | undefined;
+    description: "No Description Provided" | undefined;
+    do_menu: false | undefined;
+    crackle: Crackle | null
+    api: API | null;
+    constructor(crackle: Crackle) {
+        super();
+        this.crackle = crackle;
+        this.api = new API(this);
+    }
+}
+
+window.Mod = Addon;
+window.Addon = Addon;
+
 export class Crackle {
     private static BUTTON_SPACING = 5;
 
     static CRACKLE_VERSION = "0.1"
     static CRACKLE_SOURCE = "//git.hermits.cc/codingisfun2831t/Crackle/"
+    static CRACKLE_MOD_SAVE_KEY = "__crackle_saved_addons"
 
     static STORAGE = {
         get: (e: string) => localStorage.getItem(e),
@@ -18,14 +53,12 @@ export class Crackle {
     addonButton: PushButtonMorph | null;
 
     loadedAddons: Addon[];
-    modCodes: string[];
 
     constructor() {
         this.world = null;
         this.ide = null;
         this.addonButton = null;
         this.loadedAddons = [];
-        this.modCodes = [];
     }
 
     public findAddonById(id: string) {
@@ -33,23 +66,42 @@ export class Crackle {
     }
 
     public loadAddon(code: string | null) {
+        if (typeof code !== "string") {
+            return;
+        };
         let mod = new (Function(code!)())(this);
-        console.warn(mod);
+        mod.addonCode = code;
         mod.main();
         this.loadedAddons.push(mod);
-        this.modCodes.push(code!);
         this.saveAddons();
-        this.ide!.inform(`Addon ${mod.name} Loaded`);
+        console.log(`Addon ${mod.name} loaded!`)
     }
 
+    public deleteMod(id: string) {
+        let mod = this.findAddonById(id);
+        if (mod!.cleanupFunc) mod!.cleanupFunc();
+
+        this.loadedAddons = this.loadedAddons.filter(
+            (addon) => addon.id != id,
+        );
+
+        this.saveAddons();
+    };
+
     public saveAddons() {
-        Crackle.STORAGE.set("__crackle_saved_addons", JSON.stringify(this.modCodes))
+        Crackle.STORAGE.set(
+            Crackle.CRACKLE_MOD_SAVE_KEY, 
+            JSON.stringify(this.loadedAddons.map((addon) => addon.addonCode))
+        );
     }
 
     public loadSavedAddons() {
-        this.modCodes = JSON.parse((Crackle.STORAGE.get("__crackle_saved_addons") || "[]")!);
-        for (let code in this.modCodes) {
-            this.loadAddon(code);
+        let modCodes = JSON.parse((Crackle.STORAGE.get(Crackle.CRACKLE_MOD_SAVE_KEY) || "[]")!);
+        if (modCodes.length < 1) {
+            return;
+        }
+        for (let index in modCodes) {
+            this.loadAddon(modCodes[index]);
         }
     }
 
@@ -204,41 +256,9 @@ export class Crackle {
         addAddonButton();
         addControlBarAttachments();
         controlBar.fixLayout();
-
-        this.loadSavedAddons()
-
         console.log("Crackle loaded!");
+
+
+        this.loadSavedAddons();
     }
 }
-
-export class API {
-    addon: Addon | null;
-    world: WorldMorph | null;
-    ide: IDE_Morph | null;
-    crackle: Crackle | null;
-    constructor(addon: Addon) {
-        this.addon = addon;
-        this.crackle = addon.crackle!;
-        this.ide = this.crackle.ide;
-        this.world = this.crackle.world;
-    }
-}
-
-export class Addon extends EventTarget {
-    main: Function | undefined;
-    id: "unnammed-addon" | undefined;
-    name: "Unnamed Addon" | undefined;
-    author: "John Doe" | undefined;
-    description: "No Description Provided" | undefined;
-    do_menu: false | undefined;
-    crackle: Crackle | null
-    api: API | null;
-    constructor(crackle: Crackle) {
-        super();
-        this.crackle = crackle;
-        this.api = new API(this);
-    }
-}
-
-window.Mod = Addon;
-window.Addon = Addon;
