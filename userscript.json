@@ -1,0 +1,14 @@
+{
+  "name": "Crackle",
+  "description": "An addon manager for the Snap! programming language and its forks.",
+  "namespace": "crackle",
+  "version": "1.0.0",
+  "author": "The Crackle Authors",
+  "match": [
+    "*://snap.berkeley.edu/snap/snap.html",
+    "*://snap.berkeley.edu/snap/dev/snap.html",
+    "*://alessandrito123.github.io/Snavanced/snap.html"
+  ],
+  "grant": "none",
+  "run-at": "document-idle"
+}
