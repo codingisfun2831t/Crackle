@@ -74,7 +74,9 @@ export class Crackle {
         mod.main();
         this.loadedAddons.push(mod);
         this.saveAddons();
-        console.log(`Addon ${mod.name} loaded!`)
+        console.log(`Addon ${mod.name} loaded!`);
+
+        return mod;
     }
 
     public deleteMod(id: string) {
@@ -164,15 +166,62 @@ export class Crackle {
         window.open(Crackle.CRACKLE_SOURCE, "_blank");
     }
 
+    public loadAddonFromCode() {
+        new window.DialogBoxMorph(
+            this,
+            (input: string) => {
+                let mod;
+
+                try {
+                    mod = this.loadAddon(input);
+                    this.ide!.showMessage(`Addon ${mod.name} loaded successfully!`);
+                } catch (e) {
+                    this.ide!.showMessage(
+                        `Failed to load addon:\n${e}. Check the console for more details.`,
+                    );
+                    console.log(e);
+                }
+            },
+            this,
+        ).promptCode(
+            "Load addon from code",
+            "// Paste your addon code here",
+            this.world!,
+        );
+    }
+
+    public loadAddonFile() {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = ".js,text/javascript,application/javascript";
+        input.onchange = (e: any) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e: any) => {
+                let mod;
+                try {
+                    mod = this.loadAddon(e.target.result);
+                    this.ide!.showMessage(`Addon ${mod.name} loaded!`);
+                } catch (e) {
+                    this.ide!.showMessage(`Failed to load addon:\n${e}`);
+                }
+            };
+            reader.readAsText(file);
+        };
+        input.click();
+    }
+
     public modMenu() {
         let menu = new window.MenuMorph(this);
         menu.addItem("About Crackle", "about");
         menu.addItem("Download source...", "download");
-        menu.addItem("Paste Mod Code", () => { this.loadAddon(prompt("Code:") || "") });
+        menu.addLine();
+        menu.addItem("Import Addon from Code...", "loadAddonFromCode");
+        menu.addItem("Import Addon from File...", "loadAddonFile");
 
         menu.popup(this.world!, this.addonButton!.bottomLeft());
     }
-
 
     public async run() {
         // Wait for Snap to load, then store the references
