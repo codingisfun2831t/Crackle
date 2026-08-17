@@ -39,7 +39,7 @@ declare global {
         fixLayout(): void;
     }
     
-    type Action = string | (() => void);
+    type Action = string | Function;
 
     type MenuItemIcon = Morph | HTMLCanvasElement;
     type MenuItemLabel = string | MenuItemIcon | [MenuItemIcon, string];
@@ -47,6 +47,7 @@ declare global {
     interface BoxMorph extends Morph {}
     interface MenuMorph extends BoxMorph {
         addItem(labelString: MenuItemLabel, action: Action);
+        addLine();
         popup(world: WorldMorph, pos: Point);
     }
 
@@ -74,6 +75,8 @@ declare global {
         controlBar: ControlBarMorph;
         createControlBar(): void;
         fixLayout(): void;
+        showMessage(message: string): void;
+        inform(message: string): void;
     }
 
     interface SymbolMorph extends Morph {
@@ -83,6 +86,7 @@ declare global {
 
     interface DialogBoxMorph extends Morph {
         inform(title: string, text: string, world: WorldMorph): this;
+        promptCode(title: string, text: string, world: WorldMorph): void;
     }
 
     interface Window {
@@ -94,8 +98,10 @@ declare global {
         TriggerMorph: { new (): TriggerMorph };
         PushButtonMorph: { new (): PushButtonMorph };
         SymbolMorph: { new (): SymbolMorph };
-        DialogBoxMorph: { new ( target?: Object, action?: Action ): DialogBoxMorph };
+        DialogBoxMorph: { new ( target?: Object, action?: Action, environment?: any ): DialogBoxMorph };
         MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
+
+        Addon: Addon | undefined;
     }
 }
 

@@ -1,20 +1,83 @@
 import { isPushButton, isSymbol } from "./typeguards";
 
+import { Addon } from "./addon";
+import { API } from "./api";
+
+
+
+window.Addon = Addon;
+
 export class Crackle {
     private static BUTTON_SPACING = 5;
 
     static CRACKLE_VERSION = "0.1"
     static CRACKLE_SOURCE = "//git.hermits.cc/codingisfun2831t/Crackle/"
+    static CRACKLE_MOD_SAVE_KEY = "__crackle_saved_addons"
+
+    static STORAGE = {
+        get: (e: string) => localStorage.getItem(e),
+        set: (e: string, t: string | null | undefined) => 
+            t == null ? localStorage.removeItem(e) : localStorage.setItem(e, t)
+    }
 
     world: WorldMorph | null;
     ide: IDE_Morph | null;
 
     addonButton: PushButtonMorph | null;
 
+    loadedAddons: Addon[];
+
     constructor() {
         this.world = null;
         this.ide = null;
         this.addonButton = null;
+        this.loadedAddons = [];
+    }
+
+    public findAddonById(id: string) {
+        return this.loadedAddons.find((addon) => addon.id == id);
+    }
+
+    public loadAddon(code: string | null) {
+        if (typeof code !== "string") {
+            return;
+        };
+        let mod = new (Function(code!)())(this);
+        mod.addonCode = code;
+        mod.onLoad();
+        this.loadedAddons.push(mod);
+        this.saveAddons();
+        console.log(`Addon ${mod.name} loaded!`);
+
+        return mod;
+    }
+
+    public deleteMod(id: string) {
+        let mod = this.findAddonById(id);
+        mod!.onUnload();
+
+        this.loadedAddons = this.loadedAddons.filter(
+            (addon) => addon.id != id,
+        );
+
+        this.saveAddons();
+    };
+
+    public saveAddons() {
+        Crackle.STORAGE.set(
+            Crackle.CRACKLE_MOD_SAVE_KEY, 
+            JSON.stringify(this.loadedAddons.map((addon) => addon.addonCode))
+        );
+    }
+
+    public loadSavedAddons() {
+        let modCodes = JSON.parse((Crackle.STORAGE.get(Crackle.CRACKLE_MOD_SAVE_KEY) || "[]")!);
+        if (modCodes.length < 1) {
+            return;
+        }
+        for (let index in modCodes) {
+            this.loadAddon(modCodes[index]);
+        }
     }
 
     private async waitForSnapReady(): Promise<[WorldMorph, IDE_Morph]> {
@@ -76,14 +139,62 @@ export class Crackle {
         window.open(Crackle.CRACKLE_SOURCE, "_blank");
     }
 
+    public loadAddonFromCode() {
+        new window.DialogBoxMorph(
+            this,
+            (input: string) => {
+                let mod;
+
+                try {
+                    mod = this.loadAddon(input);
+                    this.ide!.showMessage(`Addon ${mod.name} loaded successfully!`);
+                } catch (e) {
+                    this.ide!.showMessage(
+                        `Failed to load addon:\n${e}. Check the console for more details.`,
+                    );
+                    console.log(e);
+                }
+            },
+            this,
+        ).promptCode(
+            "Load addon from code",
+            "// Paste your addon code here",
+            this.world!,
+        );
+    }
+
+    public loadAddonFile() {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = ".js,text/javascript,application/javascript";
+        input.onchange = (e: any) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e: any) => {
+                let mod;
+                try {
+                    mod = this.loadAddon(e.target.result);
+                    this.ide!.showMessage(`Addon ${mod.name} loaded!`);
+                } catch (e) {
+                    this.ide!.showMessage(`Failed to load addon:\n${e}`);
+                }
+            };
+            reader.readAsText(file);
+        };
+        input.click();
+    }
+
     public modMenu() {
         let menu = new window.MenuMorph(this);
         menu.addItem("About Crackle", "about");
         menu.addItem("Download source...", "download");
+        menu.addLine();
+        menu.addItem("Import Addon from Code...", "loadAddonFromCode");
+        menu.addItem("Import Addon from File...", "loadAddonFile");
 
         menu.popup(this.world!, this.addonButton!.bottomLeft());
     }
-
 
     public async run() {
         // Wait for Snap to load, then store the references
@@ -167,7 +278,9 @@ export class Crackle {
         addAddonButton();
         addControlBarAttachments();
         controlBar.fixLayout();
-
         console.log("Crackle loaded!");
+
+
+        this.loadSavedAddons();
     }
 }
