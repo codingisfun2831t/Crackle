@@ -7,6 +7,12 @@ declare global {
         y: number;
     }
 
+    interface Color {
+        r: number;
+        g: number;
+        b: number;
+    }
+
     interface Morph {
         children: Morph[];
 
@@ -19,6 +25,7 @@ declare global {
         top(): number;
         bottom(): number;
         position(): Point;
+        center(): Point;
 
         bottomLeft(): Point;
 
@@ -31,12 +38,17 @@ declare global {
         setRight(right: number): void;
         setBottom(bottom: number): void;
         setPosition(position: Point): void;
+        setCenter(center: Point): void;
 
         setWidth(width: number): void;
         setHeight(height: number): void;
         setExtent(extent: Point): void;
 
         fixLayout(): void;
+        rerender(): void;
+        changed(): void;
+
+        setColor(color: Color): void;
     }
     
     type Action = string | Function;
@@ -57,7 +69,7 @@ declare global {
     interface StringMorph extends Morph {}
 
     interface TriggerMorph extends Morph {
-        target: Object;
+        target: Object?;
         action: Action;
     }
 
@@ -76,7 +88,7 @@ declare global {
         createControlBar(): void;
         fixLayout(): void;
         showMessage(message: string): void;
-        inform(message: string): void;
+        inform(title: string, message: string): void;
     }
 
     interface SymbolMorph extends Morph {
@@ -85,21 +97,30 @@ declare global {
     }
 
     interface DialogBoxMorph extends Morph {
+        labelString: String;
+
         inform(title: string, text: string, world: WorldMorph): this;
         promptCode(title: string, text: string, world: WorldMorph): void;
+        addBody(body: Morph): void;
+        addButton(action: Action, text: String): void;
+        popUp(world: WorldMorph): void;
+        createLabel(): void;
     }
 
     interface Window {
+        WHITE: Color;
         world: WorldMorph | undefined;
         Point: { new (x: number, y: number): Point };
+        Color: { new (r: number, g: number, b: number): Color };
         Morph: { new (): Morph };
         WorldMorph: { new (): WorldMorph };
         IDE_Morph: { new (): IDE_Morph };
         TriggerMorph: { new (): TriggerMorph };
-        PushButtonMorph: { new (): PushButtonMorph };
+        PushButtonMorph: { new ( target?: Object?, action?: Action?, labelString?: String ): PushButtonMorph };
         SymbolMorph: { new (): SymbolMorph };
-        DialogBoxMorph: { new ( target?: Object, action?: Action, environment?: any ): DialogBoxMorph };
+        DialogBoxMorph: { new ( target?: Object?, action?: Action?, environment?: any ): DialogBoxMorph };
         MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
+        StringMorph: { new ( text: String ): StringMorph };
 
         Addon: Addon | undefined;
     }

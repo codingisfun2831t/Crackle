@@ -2,6 +2,7 @@ import { isPushButton, isSymbol } from "./typeguards";
 
 import { Addon } from "./addon";
 import { API } from "./api";
+import { AddonManagerDialogMorph } from "./addonManager";
 
 
 
@@ -185,6 +186,11 @@ export class Crackle {
         input.click();
     }
 
+    public manageAddons() {
+        new AddonManagerDialogMorph(this)
+            .popUp(this.world!);
+    }
+
     public modMenu() {
         let menu = new window.MenuMorph(this);
         menu.addItem("About Crackle", "about");
@@ -192,6 +198,8 @@ export class Crackle {
         menu.addLine();
         menu.addItem("Import Addon from Code...", "loadAddonFromCode");
         menu.addItem("Import Addon from File...", "loadAddonFile");
+        menu.addLine();
+        menu.addItem("Manage Addons", "manageAddons");
 
         menu.popup(this.world!, this.addonButton!.bottomLeft());
     }
