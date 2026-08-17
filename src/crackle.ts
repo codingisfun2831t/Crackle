@@ -1,35 +1,9 @@
 import { isPushButton, isSymbol } from "./typeguards";
 
-export class API {
-    addon: Addon | null;
-    world: WorldMorph | null;
-    ide: IDE_Morph | null;
-    crackle: Crackle | null;
-    constructor(addon: Addon) {
-        this.addon = addon;
-        this.crackle = addon.crackle!;
-        this.ide = this.crackle.ide;
-        this.world = this.crackle.world;
-    }
-}
+import { Addon } from "./addon";
+import { API } from "./api";
 
-export class Addon {
-    addonCode: string | undefined;
-    id: "unnammed-addon" | undefined;
-    name: "Unnamed Addon" | undefined;
-    author: "John Doe" | undefined;
-    description: "No Description Provided" | undefined;
-    do_menu: false | undefined;
-    crackle: Crackle | null
-    api: API | null;
-    constructor(crackle: Crackle) {
-        this.crackle = crackle;
-        this.api = new API(this);
-    }
 
-    onLoad() {}
-    onUnload() {}
-}
 
 window.Addon = Addon;
 
