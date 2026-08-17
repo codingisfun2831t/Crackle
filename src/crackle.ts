@@ -13,10 +13,10 @@ export class API {
     }
 }
 
-export class Addon extends EventTarget {
+export class Addon {
     addonCode: string | undefined;
-    main: Function | undefined;
-    cleanupFunc: Function | undefined;
+    onLoad: Function | undefined;
+    onUnload: Function | undefined;
     id: "unnammed-addon" | undefined;
     name: "Unnamed Addon" | undefined;
     author: "John Doe" | undefined;
@@ -25,7 +25,6 @@ export class Addon extends EventTarget {
     crackle: Crackle | null
     api: API | null;
     constructor(crackle: Crackle) {
-        super();
         this.crackle = crackle;
         this.api = new API(this);
     }
@@ -71,7 +70,7 @@ export class Crackle {
         };
         let mod = new (Function(code!)())(this);
         mod.addonCode = code;
-        mod.main();
+        mod.onLoad();
         this.loadedAddons.push(mod);
         this.saveAddons();
         console.log(`Addon ${mod.name} loaded!`);
@@ -81,7 +80,7 @@ export class Crackle {
 
     public deleteMod(id: string) {
         let mod = this.findAddonById(id);
-        if (mod!.cleanupFunc) mod!.cleanupFunc();
+        if (mod!.onUnload) mod!.onUnload();
 
         this.loadedAddons = this.loadedAddons.filter(
             (addon) => addon.id != id,
