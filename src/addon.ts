@@ -6,6 +6,7 @@ export class Addon {
     id: "unnammed-addon" | undefined;
     name: "Unnamed Addon" | undefined;
     author: "John Doe" | undefined;
+    version: "1.0" | undefined;
     description: "No Description Provided" | undefined;
     do_menu: false | undefined;
     crackle: Crackle | null

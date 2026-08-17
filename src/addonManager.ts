@@ -19,7 +19,7 @@ export class AddonManagerDialogMorph extends window.DialogBoxMorph {
         this.createLabel();
         this.buildAddons();
 
-        this.addButton('ok', 'Save');
+        this.addButton('ok', 'OK');
 
         this.fixLayout();
         this.rerender();
@@ -60,6 +60,7 @@ export class AddonManagerDialogMorph extends window.DialogBoxMorph {
             let infoButton = new window.PushButtonMorph(this, () => {
                 this.crackle.ide?.inform("Addon Info",
 `Addon: ${addon.name} (${addon.id})
+Version ${addon.version}
 Made by: ${addon.author}
 
 ${addon.description}`
