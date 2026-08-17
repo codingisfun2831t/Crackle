@@ -7,7 +7,7 @@ return class extends Addon {
     author = "Your Name"; // author
 
     // onLoad function, ran when the addon is installed
-    onLoad = function () {
+    onLoad() {
         // get the Addon API
         let api = this.api;
 
@@ -15,7 +15,7 @@ return class extends Addon {
     }
 
     // onUnload function, ran when the addon gets deleted
-    onUnload = function () {
+    onUnload() {
         window.alert("Goodbye!");
     }
 };

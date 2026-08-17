@@ -15,8 +15,6 @@ export class API {
 
 export class Addon {
     addonCode: string | undefined;
-    onLoad: Function | undefined;
-    onUnload: Function | undefined;
     id: "unnammed-addon" | undefined;
     name: "Unnamed Addon" | undefined;
     author: "John Doe" | undefined;
@@ -28,6 +26,9 @@ export class Addon {
         this.crackle = crackle;
         this.api = new API(this);
     }
+
+    onLoad() {}
+    onUnload() {}
 }
 
 window.Addon = Addon;
@@ -79,7 +80,7 @@ export class Crackle {
 
     public deleteMod(id: string) {
         let mod = this.findAddonById(id);
-        if (mod!.onUnload) mod!.onUnload();
+        mod!.onUnload();
 
         this.loadedAddons = this.loadedAddons.filter(
             (addon) => addon.id != id,
