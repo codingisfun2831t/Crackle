@@ -101,8 +101,7 @@ declare global {
         DialogBoxMorph: { new ( target?: Object, action?: Action, environment?: any ): DialogBoxMorph };
         MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
 
-        Addon: Addon | undefined
-        Mod: Addon | undefined
+        Addon: Addon | undefined;
     }
 }
 

@@ -30,7 +30,6 @@ export class Addon {
     }
 }
 
-window.Mod = Addon;
 window.Addon = Addon;
 
 export class Crackle {
