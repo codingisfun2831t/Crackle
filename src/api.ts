@@ -1,6 +1,13 @@
 import { Crackle } from "./crackle";
 import { Addon } from "./addon";
 
+interface WrapContext {
+    args: any[],
+    ret: any | undefined,
+    cancel: boolean,
+    target: any
+}
+
 export class API {
     addon: Addon | null;
     world: WorldMorph | null;
@@ -12,5 +19,68 @@ export class API {
         this.crackle = addon.crackle!;
         this.ide = this.crackle.ide;
         this.world = this.crackle.world;
+    }
+
+    static OBJ_FUNCS_HOOKS = Symbol("Function Hooks")
+
+    wrapFunction(object: any, name :string, callback: (ctx: WrapContext) => void, type = "after") {
+        if (typeof object[name] !== 'function') {
+            throw new Error("Not a function or doesnt exist.");
+        }
+
+        if (!object[API.OBJ_FUNCS_HOOKS]) {
+            object[API.OBJ_FUNCS_HOOKS] = new Map();
+            this.crackle!.hookedObjects.push(object);
+        }
+
+        let objHooks = object[API.OBJ_FUNCS_HOOKS];
+        let isNew = false;
+        if (!objHooks.has(name)) {
+            objHooks.set(name, { before: [], instead: null, after: [], original: object[name] });
+            isNew = true;
+        }
+
+        let hooks = objHooks.get(name);
+        (callback as any).addon = this.addon;
+
+        if (type == "instead") {
+            hooks.instead = callback;
+        } else {
+            hooks[type].push(callback);
+        }
+
+        if (isNew) {
+            object[name] = function (...args: any[]) {
+                const context = {
+                    args: args,
+                    ret: undefined,
+                    cancel: false,
+                    target: this
+                };
+
+                // BEFORE
+                for (const hook of hooks.before) {
+                    hook(context);
+                    if (context.cancel) return context.ret;
+                }
+
+                // INSTEAD / ORIGINAL
+                let result;
+                if (hooks.instead) {
+                    result = hooks.instead(context, hooks.original.bind(context.target));
+                } else {
+                    result = hooks.original.apply(context.target, context.args);
+                }
+
+                if (context.ret === undefined) context.ret = result;
+
+                // AFTER
+                for (const hook of hooks.after) {
+                    hook(context);
+                }
+
+                return context.ret;
+            }
+        }
     }
 }

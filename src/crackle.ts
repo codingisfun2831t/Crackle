@@ -23,6 +23,7 @@ export class Crackle {
 
     world: WorldMorph | null;
     ide: IDE_Morph | null;
+    hookedObjects: any[] = [];
 
     addonButton: PushButtonMorph | null;
 
@@ -62,6 +63,15 @@ export class Crackle {
         );
 
         this.saveAddons();
+
+        // remove all hooks from that mod
+        this.hookedObjects.forEach(object => {
+            let hooks = object[API.OBJ_FUNCS_HOOKS];
+            hooks.after = hooks.after.filter((a: any) => a.addon != mod);
+            hooks.before = hooks.before.filter((a: any) => a.addon != mod);
+
+            if (hooks.instead.addon == mod) hooks.instead == null;
+        });
     };
 
     public saveAddons() {

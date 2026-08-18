@@ -12,6 +12,18 @@ return class extends Addon {
         let api = this.api;
 
         window.alert("Hello there!");
+
+        let testObject = {
+            after: () => {
+                return 1; // some number
+            }
+        };
+
+        console.log(testObject.after());
+        api.wrapFunction(testObject, "after", (ctx) => ctx.ret *= 2);
+        console.log(testObject.after());
+
+
     }
 
     // onUnload function, ran when the addon gets deleted
