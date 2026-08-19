@@ -142,7 +142,7 @@ export class Crackle {
             "Crackle, a modding framework for Snap! and its forks\n" +
             "Created by codingisfun2831t and d016\n" +    
             "Inspired by tethrarxitet\n" +
-            `Version ${Crackle.CRACKLE_VERSION}\n`,
+            `Version ${Crackle.CRACKLE_VERSION}`,
         this.world!);
     }
 
