@@ -6,13 +6,13 @@
     "mod",
     "snap"
   ],
-  "homepage": "https://github.com/codingisfun2831t/Crackle#readme",
+  "homepage": "https://git.hermits.cc/codingisfun2831t/Crackle#readme",
   "bugs": {
-    "url": "https://github.com/codingisfun2831t/Crackle/issues"
+    "url": "https://git.hermits.cc/codingisfun2831t/Crackle/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/codingisfun2831t/Crackle.git"
+    "url": "git+https://git.hermits.cc/codingisfun2831t/Crackle.git"
   },
   "license": "MIT",
   "author": "codingisfun2831t",
