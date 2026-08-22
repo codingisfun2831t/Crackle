@@ -8,17 +8,25 @@ interface WrapContext {
     target: any
 }
 
+interface MenuHook {
+    menu: string;
+    func: (menu: MenuMorph) => void;
+};
+
 export class API {
     addon: Addon | null;
     world: WorldMorph | null;
     ide: IDE_Morph | null;
     crackle: Crackle | null;
+
+    menu_hooks: MenuHook[];
     
     constructor(addon: Addon) {
         this.addon = addon;
         this.crackle = addon.crackle!;
         this.ide = this.crackle.ide;
         this.world = this.crackle.world;
+        this.menu_hooks = [];
     }
 
     static OBJ_FUNCS_HOOKS = Symbol("Function Hooks")
@@ -82,5 +90,15 @@ export class API {
                 return context.ret;
             }
         }
+    }
+
+    attachMenuHook(menu: string, func: (menu: MenuMorph) => void) {
+        this.menu_hooks.push({ menu, func });
+    }
+
+    callMenuHooks(name: string, menu: MenuMorph) {
+        this.menu_hooks.forEach(element => {
+            if (element.menu == name) element.func(menu);
+        });
     }
 }

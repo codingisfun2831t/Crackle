@@ -11,23 +11,48 @@ return class extends Addon {
         // get the Addon API
         let api = this.api;
 
-        window.alert("Hello there!");
-
         let testObject = {
+            before: (v) => {
+                return v * 2;
+            },
+            instead: () => {
+                return "constant 1";
+            },
             after: () => {
                 return 1; // some number
-            }
+            },
         };
 
-        console.log(testObject.after());
+        console.log("Example mod loaded!");
+
+        let table = {
+            before: {},
+            instead: {},
+            after: {}
+        };
+
+        table.before.before = testObject.before(2);
+        api.wrapFunction(testObject, "before", (ctx) => ctx.args[0] += 1);
+        table.before.after = testObject.before(2);
+
+        table.instead.before = testObject.instead();
+        api.wrapFunction(testObject, "instead", (ctx) => ctx.ret = "constant 2");
+        table.instead.after = testObject.instead();
+
+        table.after.before = testObject.after();
         api.wrapFunction(testObject, "after", (ctx) => ctx.ret *= 2);
-        console.log(testObject.after());
+        table.after.after = testObject.after();
 
+        console.table(table);
 
+        api.attachMenuHook("projectMenu", (menu) => {
+            menu.addLine();
+            menu.addItem("Example mod!", () => alert("Example mod"));
+        })
     }
 
     // onUnload function, ran when the addon gets deleted
     onUnload() {
-        window.alert("Goodbye!");
+        console.log("Example mod unloaded.");
     }
 };

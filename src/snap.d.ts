@@ -107,12 +107,15 @@ declare global {
         createLabel(): void;
     }
 
+    interface ScriptsMorph extends Morph {}
+
     interface Window {
         WHITE: Color;
         world: WorldMorph | undefined;
         Point: { new (x: number, y: number): Point };
         Color: { new (r: number, g: number, b: number): Color };
         Morph: { new (): Morph };
+        ScriptsMorph: {new (): ScriptsMorph};
         WorldMorph: { new (): WorldMorph };
         IDE_Morph: { new (): IDE_Morph };
         TriggerMorph: { new (): TriggerMorph };

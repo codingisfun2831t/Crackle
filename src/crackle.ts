@@ -29,11 +29,14 @@ export class Crackle {
 
     loadedAddons: Addon[];
 
+    private currentMenu: string | null;
+
     constructor() {
         this.world = null;
         this.ide = null;
         this.addonButton = null;
         this.loadedAddons = [];
+        this.currentMenu = null;
     }
 
     public findAddonById(id: string) {
@@ -67,10 +70,12 @@ export class Crackle {
         // remove all hooks from that mod
         this.hookedObjects.forEach(object => {
             let hooks = object[API.OBJ_FUNCS_HOOKS];
-            hooks.after = hooks.after.filter((a: any) => a.addon != mod);
-            hooks.before = hooks.before.filter((a: any) => a.addon != mod);
+            if (hooks == null) return;
 
-            if (hooks.instead.addon == mod) hooks.instead == null;
+            hooks.after = hooks.after?.filter((a: any) => a.addon != mod);
+            hooks.before = hooks.before?.filter((a: any) => a.addon != mod);
+
+            if (hooks.instead?.addon == mod) hooks.instead == null;
         });
     };
 
@@ -296,6 +301,37 @@ export class Crackle {
         addAddonButton();
         addControlBarAttachments();
         controlBar.fixLayout();
+
+        window.MenuMorph.prototype.popup = new Proxy(window.MenuMorph.prototype.popup, {
+            apply(target, ctx, args) {
+                if (ctx.target) {
+                    if (myself.currentMenu) {
+                        myself.loadedAddons.forEach(addon => {
+                            addon.api!.callMenuHooks(myself.currentMenu!, ctx);
+                        });
+                    }
+                }
+
+                return Reflect.apply(target, ctx, args);
+            },
+        });
+
+        function menu(object: any, name: string, funcName: string | null = null) {
+            if (object[name] == null) return;
+            object[name] = new Proxy(object[name], {
+                apply(target, ctx, args) {
+                    myself.currentMenu = funcName ? funcName : name;
+                    Reflect.apply(target, ctx, args); // This calls the original function
+                    myself.currentMenu = null;
+                },
+            });
+        }
+
+        menu(window.IDE_Morph.prototype, "projectMenu");
+        menu(window.IDE_Morph.prototype, "settingsMenu");
+        menu(window.IDE_Morph.prototype, "cloudMenu");
+        menu(window.IDE_Morph.prototype, "userMenu", "cloudMenu");
+        menu(window.ScriptsMorph.prototype, "userMenu", "scriptsMenu");
         console.log("Crackle loaded!");
 
 
