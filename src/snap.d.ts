@@ -50,6 +50,8 @@ declare global {
 
         setColor(color: Color): void;
     }
+
+    interface AlignmentMorph extends Morph {}
     
     type Action = string | Function;
 
@@ -98,6 +100,8 @@ declare global {
 
     interface DialogBoxMorph extends Morph {
         labelString: String;
+        buttons: AlignmentMorph;
+        body: Morph;
 
         inform(title: string, text: string, world: WorldMorph): this;
         promptCode(title: string, text: string, world: WorldMorph): void;

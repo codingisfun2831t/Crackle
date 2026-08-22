@@ -6,6 +6,9 @@ export class AddonManagerDialogMorph extends window.DialogBoxMorph {
 
     private static color1: Color = new window.Color(32, 32, 32);
     private static color2: Color = new window.Color(64, 64, 64);
+
+    private codeButton: PushButtonMorph | null = null;
+    private fileButton: PushButtonMorph | null = null;
     
     constructor(crackle: Crackle) {
         super();
@@ -20,6 +23,11 @@ export class AddonManagerDialogMorph extends window.DialogBoxMorph {
         this.buildAddons();
 
         this.addButton('ok', 'OK');
+
+        this.codeButton = new window.PushButtonMorph(this.crackle, "loadAddonFromCode", "Load Code");
+        this.fileButton = new window.PushButtonMorph(this.crackle, "loadAddonFile", "Load File");
+        this.add(this.codeButton);
+        this.add(this.fileButton);
 
         this.fixLayout();
         this.rerender();
@@ -74,5 +82,16 @@ ${addon.description}`
             color = !color;
             y += addonMorph.height();
         });
+    }
+
+    fixLayout() {
+        super.fixLayout();
+
+        if (this.codeButton == null || this.fileButton == null) return;
+
+        this.codeButton!.setLeft(this.body.left());
+        this.codeButton!.setBottom(this.buttons.bottom());
+        this.fileButton!.setLeft(this.codeButton!.right() + 5);
+        this.fileButton!.setBottom(this.buttons.bottom());
     }
 }
