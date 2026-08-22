@@ -14,3 +14,10 @@ export function isSymbol(obj: any): obj is SymbolMorph {
         obj instanceof window.SymbolMorph
     );
 }
+
+export function isToggle(obj: any): obj is ToggleMorph {
+    return (
+        typeof window.ToggleMorph !== "undefined" && 
+        obj instanceof window.ToggleMorph
+    );
+}

@@ -49,9 +49,14 @@ declare global {
         changed(): void;
 
         setColor(color: Color): void;
+
+        show(): void;
+        hide(): void;
     }
 
-    interface AlignmentMorph extends Morph {}
+    interface AlignmentMorph extends Morph {
+        alignment: "center" | "left";
+    }
     
     type Action = string | Function;
 
@@ -76,6 +81,9 @@ declare global {
     }
 
     interface PushButtonMorph extends TriggerMorph {}
+    interface ToggleMorph extends PushButtonMorph {
+        refresh(): void;
+    }
 
     interface ControlBarMorph extends Morph {
         addonButton: PushButtonMorph;
@@ -117,17 +125,20 @@ declare global {
         WHITE: Color;
         world: WorldMorph | undefined;
         Point: { new (x: number, y: number): Point };
-        Color: { new (r: number, g: number, b: number): Color };
+        Color: { new (r: number, g: number, b: number, a?: number): Color };
         Morph: { new (): Morph };
         ScriptsMorph: {new (): ScriptsMorph};
         WorldMorph: { new (): WorldMorph };
         IDE_Morph: { new (): IDE_Morph };
         TriggerMorph: { new (): TriggerMorph };
-        PushButtonMorph: { new ( target?: Object?, action?: Action?, labelString?: String ): PushButtonMorph };
+        PushButtonMorph: { new ( target?: Object?, action?: Action?, labelString?: String | SymbolMorph ): PushButtonMorph };
         SymbolMorph: { new (): SymbolMorph };
         DialogBoxMorph: { new ( target?: Object?, action?: Action?, environment?: any ): DialogBoxMorph };
         MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
         StringMorph: { new ( text: String ): StringMorph };
+        SymbolMorph: { new ( name: String, size: number ): SymbolMorph };
+        AlignmentMorph: { new ( orientation: "row" | "column", padding: number ): AlignmentMorph }
+        ToggleMorph: { new ( style: "checkbox" | "radiobutton", target?: Object?, action?: Action?, labelString?: String, query?: Action?): ToggleMorph }
 
         Addon: Addon | undefined;
     }
