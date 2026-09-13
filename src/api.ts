@@ -68,7 +68,9 @@ export class API {
 
                 // BEFORE
                 for (const hook of hooks.before) {
-                    hook(context);
+                    let ret = hook(context);
+
+                    if (typeof ret !== "undefined") context.ret = ret;
                     if (context.cancel) return context.ret;
                 }
 
@@ -84,7 +86,9 @@ export class API {
 
                 // AFTER
                 for (const hook of hooks.after) {
-                    hook(context);
+                    let ret = hook(context);
+
+                    if (typeof ret !== "undefined") context.ret = ret;
                 }
 
                 return context.ret;
