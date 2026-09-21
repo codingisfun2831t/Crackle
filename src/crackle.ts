@@ -75,7 +75,7 @@ export class Crackle {
             hooks.after = hooks.after?.filter((a: any) => a.addon != mod);
             hooks.before = hooks.before?.filter((a: any) => a.addon != mod);
 
-            if (hooks.instead?.addon == mod) hooks.instead == null;
+            if (hooks.instead?.addon == mod) hooks.instead = null;
         });
     };
 
