@@ -134,7 +134,7 @@ export class Crackle {
         let child = addonButton.children[0];
         if (!isSymbol(child)) throw new Error("Child isn't a SymbolMorph");
 
-        child.name = "cross";
+        child.name = "blocks";
 
         addonButton.target = this;
         addonButton.action = "modMenu";
