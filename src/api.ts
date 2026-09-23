@@ -44,18 +44,14 @@ export class API {
         let objHooks = object[API.OBJ_FUNCS_HOOKS];
         let isNew = false;
         if (!objHooks.has(name)) {
-            objHooks.set(name, { before: [], instead: null, after: [], original: object[name] });
+            objHooks.set(name, { before: [], instead: [], after: [], original: object[name] });
             isNew = true;
         }
 
         let hooks = objHooks.get(name);
         (callback as any).addon = this.addon;
 
-        if (type == "instead") {
-            hooks.instead = callback;
-        } else {
-            hooks[type].push(callback);
-        }
+        hooks[type].push(callback);
 
         if (isNew) {
             object[name] = function (...args: any[]) {
@@ -76,8 +72,8 @@ export class API {
 
                 // INSTEAD / ORIGINAL
                 let result;
-                if (hooks.instead) {
-                    result = hooks.instead(context, hooks.original.bind(context.target));
+                if (hooks.instead.length > 0) {
+                    result = hooks.instead[hooks.instead.length - 1](context, hooks.original.bind(context.target));
                 } else {
                     result = hooks.original.apply(context.target, context.args);
                 }
