@@ -59,7 +59,11 @@ export class Crackle {
 
     public deleteMod(id: string) {
         let mod = this.findAddonById(id);
-        mod!.onUnload();
+        if (!mod) {
+            throw new Error(`Could not find mod of id: "${id}"`);
+        }
+        mod.onUnload()
+        mod.cleanupFunc();
 
         this.loadedAddons = this.loadedAddons.filter(
             (addon) => addon.id != id,

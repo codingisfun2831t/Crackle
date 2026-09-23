@@ -19,4 +19,7 @@ export class Addon {
 
     onLoad() {}
     onUnload() {}
+
+    // sparkle compatibility:
+    cleanupFunc() {}
 }
