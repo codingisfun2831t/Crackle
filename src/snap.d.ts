@@ -132,7 +132,6 @@ declare global {
         IDE_Morph: { new (): IDE_Morph };
         TriggerMorph: { new (): TriggerMorph };
         PushButtonMorph: { new ( target?: Object?, action?: Action?, labelString?: String | SymbolMorph ): PushButtonMorph };
-        SymbolMorph: { new (): SymbolMorph };
         DialogBoxMorph: { new ( target?: Object?, action?: Action?, environment?: any ): DialogBoxMorph };
         MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
         StringMorph: { new ( text: String ): StringMorph };
