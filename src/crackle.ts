@@ -12,7 +12,7 @@ export class Crackle {
     private static BUTTON_SPACING = 5;
 
     static CRACKLE_VERSION = "0.1"
-    static CRACKLE_SOURCE = "//git.hermits.cc/codingisfun2831t/Crackle/"
+    static CRACKLE_SOURCE = "//github.com/codingisfun2831t/Crackle"
     static CRACKLE_MOD_SAVE_KEY = "__crackle_saved_addons"
 
     static STORAGE = {
