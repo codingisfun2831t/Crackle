@@ -321,8 +321,9 @@ export class Crackle {
             object[name] = new Proxy(object[name], {
                 apply(target, ctx, args) {
                     myself.currentMenu = funcName ? funcName : name;
-                    Reflect.apply(target, ctx, args); // This calls the original function
+                    let result = Reflect.apply(target, ctx, args); // This calls the original function
                     myself.currentMenu = null;
+                    return result;
                 },
             });
         }
