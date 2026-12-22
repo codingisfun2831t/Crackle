@@ -210,7 +210,7 @@ export class Crackle {
     public loadAddonFromLibrary() {
         let dialog = new AddonLibraryDialogMorph(this);
         dialog.action = (modCode: string, modName: string) => {
-
+            this.loadAddon(modCode);
         }
         dialog.loadLibrary(this.world!);
     }
