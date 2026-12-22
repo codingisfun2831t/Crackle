@@ -3,6 +3,7 @@ import { isPushButton, isSymbol } from "./typeguards";
 import { Addon } from "./addon";
 import { API } from "./api";
 import { AddonManagerDialogMorph } from "./addonManager";
+import { AddonLibraryDialogMorph } from "./addonLibrary";
 
 
 
@@ -12,7 +13,7 @@ export class Crackle {
     private static BUTTON_SPACING = 5;
 
     static CRACKLE_VERSION = "0.1"
-    static CRACKLE_SOURCE = "//git.hermits.cc/codingisfun2831t/Crackle/"
+    static CRACKLE_SOURCE = "//github.com/codingisfun2831t/Crackle"
     static CRACKLE_MOD_SAVE_KEY = "__crackle_saved_addons"
 
     static STORAGE = {
@@ -206,11 +207,20 @@ export class Crackle {
             .popUp(this.world!);
     }
 
+    public loadAddonFromLibrary() {
+        let dialog = new AddonLibraryDialogMorph(this);
+        dialog.action = (modCode: string, modName: string) => {
+            this.loadAddon(modCode);
+        }
+        dialog.loadLibrary(this.world!);
+    }
+
     public modMenu() {
         let menu = new window.MenuMorph(this);
         menu.addItem("About Crackle", "about");
         menu.addItem("Download source...", "download");
         menu.addLine();
+        menu.addItem("Download Addons...", "loadAddonFromLibrary", null, null, true);
         menu.addItem("Import Addon from Code...", "loadAddonFromCode");
         menu.addItem("Import Addon from File...", "loadAddonFile");
         menu.addLine();
@@ -321,8 +331,9 @@ export class Crackle {
             object[name] = new Proxy(object[name], {
                 apply(target, ctx, args) {
                     myself.currentMenu = funcName ? funcName : name;
-                    Reflect.apply(target, ctx, args); // This calls the original function
+                    let result = Reflect.apply(target, ctx, args); // This calls the original function
                     myself.currentMenu = null;
+                    return result;
                 },
             });
         }

@@ -19,7 +19,7 @@ export class AddonManagerDialogMorph extends window.DialogBoxMorph {
     constructor(crackle: Crackle) {
         super();
         this.crackle = crackle;
-
+        this.key = "crackle manage addons";
         this.buildContents();
     }
 
