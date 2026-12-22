@@ -119,28 +119,12 @@ export class AddonLibraryDialogMorph extends window.DialogBoxMorph {
             );*/
         this.addonLibrary = [
             {
-                "version": "0.2.0",
-                "name": "Split! for Jameson",
-                "description": "An addon to make Jameson look like Scratch 3. Powered by @d016's Split!.",
-                "author": "PPPDUD and d016",
-                "id": "split-for-jameson"
+                "version": "1.0",
+                "name": "Example Addon",
+                "description": "An example addon with a TERRIBLE demonstration of the Addon API's wrapFunction",
+                "author": "Crackle Team",
+                "id": "example-addon"
             },
-
-            {
-                "version": "1.8.2",
-                "name": "Jameson Compatibility",
-                "description": "Legacy primitives for compatibility with Jameson 2.0 projects.",
-                "author": "PPPDUD",
-                "id": "jameson-compat"
-            },
-
-            {
-                "version": "0.1.0",
-                "name": "Custom File Extension",
-                "description": "Set a custom file extension for Jameson's project and sprite exports.",
-                "author": "PPPDUD",
-                "id": "custom-ext"
-            }
         ];
         this.buildContents();
         this.popUp(world);
