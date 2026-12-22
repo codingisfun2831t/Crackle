@@ -14,11 +14,14 @@ declare global {
     }
 
     interface Morph {
+        alpha: Number;
         children: Morph[];
+        color: Color;
 
         fullCopy(): this;
-        
+
         add(morph: Morph): void;
+        destroy(): void;
 
         left(): number;
         right(): number;
@@ -57,30 +60,46 @@ declare global {
     interface AlignmentMorph extends Morph {
         alignment: "center" | "left";
     }
-    
+
     type Action = string | Function;
 
     type MenuItemIcon = Morph | HTMLCanvasElement;
     type MenuItemLabel = string | MenuItemIcon | [MenuItemIcon, string];
-    
-    interface BoxMorph extends Morph {}
+
+    interface BoxMorph extends Morph { }
     interface MenuMorph extends BoxMorph {
-        addItem(labelString: MenuItemLabel, action: Action);
+        addItem(labelString: MenuItemLabel, action: Action, hint?: String?, color?: Color?, bold?: Boolean, italic?: Boolean);
         addLine();
         popup(world: WorldMorph, pos: Point);
     }
+    interface MenuItemMorph extends TriggerMorph {
+        
+    }
 
-    interface FrameMorph extends Morph {}
-    interface WorldMorph extends FrameMorph {}
+    interface FrameMorph extends Morph {
+        acceptsDrops: Boolean | true;
+        contents: Array | [];
+    }
+    interface ScrollFrameMorph extends FrameMorph {
+        isTextLineWrapping: Boolean | false;
+        padding: Number | 0;
+        setContents(contents: Morph): void;
+    }
+    interface WorldMorph extends FrameMorph { }
 
-    interface StringMorph extends Morph {}
+    interface StringMorph extends Morph { }
+    interface TextMorph extends StringMorph {
+        text: String | "";
+    }
 
     interface TriggerMorph extends Morph {
         target: Object?;
         action: Action;
+        labelString: String | " ";
+        pressColor: Color;
     }
 
-    interface PushButtonMorph extends TriggerMorph {}
+    interface PushButtonMorph extends TriggerMorph { }
     interface ToggleMorph extends PushButtonMorph {
         refresh(): void;
     }
@@ -110,7 +129,10 @@ declare global {
         labelString: String;
         buttons: AlignmentMorph;
         body: Morph;
+        key: String | "";
+        padding: number | 10;
 
+        action: Function | undefined;
         inform(title: string, text: string, world: WorldMorph): this;
         promptCode(title: string, text: string, world: WorldMorph): void;
         addBody(body: Morph): void;
@@ -119,28 +141,43 @@ declare global {
         createLabel(): void;
     }
 
-    interface ScriptsMorph extends Morph {}
+    interface ScriptsMorph extends Morph { }
+
+    interface ListMorph extends Morph {
+        contents: Array;
+        action(item: any): void;
+    }
 
     interface Window {
-        WHITE: Color;
+        nop(): void;
         world: WorldMorph | undefined;
-        Point: { new (x: number, y: number): Point };
-        Color: { new (r: number, g: number, b: number, a?: number): Color };
-        Morph: { new (): Morph };
-        ScriptsMorph: {new (): ScriptsMorph};
-        WorldMorph: { new (): WorldMorph };
-        IDE_Morph: { new (): IDE_Morph };
-        TriggerMorph: { new (): TriggerMorph };
-        PushButtonMorph: { new ( target?: Object?, action?: Action?, labelString?: String | SymbolMorph ): PushButtonMorph };
-        DialogBoxMorph: { new ( target?: Object?, action?: Action?, environment?: any ): DialogBoxMorph };
-        MenuMorph: { new ( target: Object, title?: string ): MenuMorph };
-        StringMorph: { new ( text: String ): StringMorph };
-        SymbolMorph: { new ( name: String, size: number ): SymbolMorph };
-        AlignmentMorph: { new ( orientation: "row" | "column", padding: number ): AlignmentMorph }
-        ToggleMorph: { new ( style: "checkbox" | "radiobutton", target?: Object?, action?: Action?, labelString?: String, query?: Action?): ToggleMorph }
-
+        Point: { new(x: number, y: number): Point };
+        Color: { new(r: number, g: number, b: number, a?: number): Color };
+        Morph: { new(): Morph };
+        ScriptsMorph: { new(): ScriptsMorph };
+        WorldMorph: { new(): WorldMorph };
+        IDE_Morph: { new(): IDE_Morph };
+        TriggerMorph: { new(): TriggerMorph };
+        PushButtonMorph: { new(target?: Object?, action?: Action?, labelString?: String | SymbolMorph): PushButtonMorph };
+        DialogBoxMorph: { new(target?: Object?, action?: Action?, environment?: any): DialogBoxMorph };
+        MenuMorph: { new(target: Object, title?: string): MenuMorph };
+        StringMorph: { new(text: String): StringMorph };
+        TextMorph: { new(text: String): TextMorph };
+        SymbolMorph: { new(name: String, size: number): SymbolMorph };
+        AlignmentMorph: { new(orientation: "row" | "column", padding: number): AlignmentMorph }
+        ToggleMorph: { new(style: "checkbox" | "radiobutton", target?: Object?, action?: Action?, labelString?: String, query?: Action?): ToggleMorph }
+        ListMorph: {
+            new(elements: Array | [],
+                labelGetter?: Function | undefined,
+                format?: Array | undefined,
+                onDoubleClick?: Function | null | undefined,
+                separator?: String | undefined,
+                verbatim?: Any): ListMorph,
+        }
+        FrameMorph: { new (): FrameMorph}
+        ScrollFrameMorph: { new (): ScrollFrameMorph}
         Addon: Addon | undefined;
     }
 }
 
-export {};
+export { };

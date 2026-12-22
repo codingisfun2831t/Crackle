@@ -3,6 +3,7 @@ import { isPushButton, isSymbol } from "./typeguards";
 import { Addon } from "./addon";
 import { API } from "./api";
 import { AddonManagerDialogMorph } from "./addonManager";
+import { AddonLibraryDialogMorph } from "./addonLibrary";
 
 
 
@@ -206,11 +207,20 @@ export class Crackle {
             .popUp(this.world!);
     }
 
+    public loadAddonFromLibrary() {
+        let dialog = new AddonLibraryDialogMorph(this);
+        dialog.action = (modCode: string, modName: string) => {
+
+        }
+        dialog.loadLibrary(this.world!);
+    }
+
     public modMenu() {
         let menu = new window.MenuMorph(this);
         menu.addItem("About Crackle", "about");
         menu.addItem("Download source...", "download");
         menu.addLine();
+        menu.addItem("Download Addons...", "loadAddonFromLibrary", null, null, true);
         menu.addItem("Import Addon from Code...", "loadAddonFromCode");
         menu.addItem("Import Addon from File...", "loadAddonFile");
         menu.addLine();
